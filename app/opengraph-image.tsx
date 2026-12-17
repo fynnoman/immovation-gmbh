@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Immovation GmbH in Gründung · Hausmeisterservice, Reinigung und Hausverwaltung im Saarland";
+export const alt = "Immovation GmbH · Hausmeisterservice, Reinigung und Hausverwaltung im Saarland";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,7 +15,7 @@ export default function OG() {
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 40, color: "#17110c", letterSpacing: -1.5 }}>Immovation</div>
-            <div style={{ fontSize: 16, color: "#6e6156", letterSpacing: 4 }}>GMBH IN GRÜNDUNG</div>
+            <div style={{ fontSize: 16, color: "#6e6156", letterSpacing: 4 }}>GMBH</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

@@ -21,7 +21,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
       <LogoMark size={26} light={light} />
       <span className="flex flex-col leading-none">
         <span className="display text-[22px]" style={{ letterSpacing: "-0.03em" }}>Immovation</span>
-        <span className="mt-[3px] text-[9.5px] font-semibold uppercase tracking-[0.22em] opacity-60">GmbH i. G.</span>
+        <span className="mt-[3px] text-[9.5px] font-semibold uppercase tracking-[0.22em] opacity-60">GmbH</span>
       </span>
     </Link>
   );

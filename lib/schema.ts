@@ -10,7 +10,7 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: SITE.name,
     legalName: SITE.legal,
-    alternateName: ["Immovation", SITE.legalShort],
+    alternateName: "Immovation",
     description: SITE.description,
     url: SITE.url,
     logo: `${SITE.url}/icon.svg`,

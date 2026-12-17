@@ -13,7 +13,7 @@ export default function Impressum() {
       <h2>Kontakt</h2>
       <p>Telefon: {SITE.phone}<br />E-Mail: {SITE.email}</p>
       <h2>Registereintrag</h2>
-      <p>Die Gesellschaft befindet sich in Gründung. <span className="ph">[Registergericht und Registernummer nach Eintragung ergänzen]</span></p>
+      <p><span className="ph">[Registergericht und Registernummer ergänzen]</span></p>
       <h2>Umsatzsteuer-ID</h2>
       <p><span className="ph">[USt-IdNr. nach Erteilung]</span></p>
       <h2>Verantwortlich für den Inhalt</h2>

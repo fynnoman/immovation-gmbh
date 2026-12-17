@@ -1,4 +1,4 @@
-# Immovation GmbH (in Gründung) · Website
+# Immovation GmbH · Website
 
 Facility-Services-Website (Hausmeisterservice, Gebäudereinigung, Hausverwaltung) für das Saarland.
 
