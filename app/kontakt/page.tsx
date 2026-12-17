@@ -1,41 +1,54 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 import ContactForm from "@/components/home/ContactForm";
 import { SITE } from "@/lib/site";
 import Faq from "@/components/home/Faq";
+import { Arrow } from "@/components/ui/Icons";
 
 export const metadata: Metadata = { title: "Kontakt", description: "Kostenlose Objektbegehung anfragen: Hausmeisterservice, Reinigung und Hausverwaltung im Saarland." };
 
 export default function Kontakt() {
   return (
     <>
-      <section className="grain relative overflow-hidden pb-24 pt-[140px] md:pt-[170px]">
-        <div className="aurora"><span className="a1" /><span className="a2" /></div>
-        <div className="wrap relative z-10 grid gap-14 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <span className="eyebrow"><i />Kontakt</span>
-            <h1 className="display h-xl mt-6">Sprechen<br /><span className="text-fade">wir.</span></h1>
-            <p className="lead muted mt-8 max-w-[460px]">
-              Erzählen Sie uns von Ihrem Objekt. Wir melden uns persönlich und vereinbaren eine kostenlose Begehung vor Ort.
-            </p>
-            <div className="mt-10 grid max-w-[460px] gap-3">
-              <a href={SITE.phoneHref} className="card-d flex items-center justify-between !rounded-[22px] p-5 transition-colors hover:border-[rgba(221,177,133,0.35)]">
-                <span><span className="block text-[12.5px] text-white/50">Telefon</span><span className="text-[17px] font-medium">{SITE.phone}</span></span>
-                <span className="text-[var(--b-300)]">→</span>
-              </a>
-              <a href={`mailto:${SITE.email}`} className="card-d flex items-center justify-between !rounded-[22px] p-5 transition-colors hover:border-[rgba(221,177,133,0.35)]">
-                <span><span className="block text-[12.5px] text-white/50">E-Mail</span><span className="text-[17px] font-medium">{SITE.email}</span></span>
-                <span className="text-[var(--b-300)]">→</span>
-              </a>
-              <div className="card-d !rounded-[22px] p-5">
-                <span className="block text-[12.5px] text-white/50">Einsatzgebiet</span>
-                <span className="text-[17px] font-medium">{SITE.city} und gesamtes {SITE.region}</span>
+      <section className="pb-28 pt-[150px] md:pt-[180px]">
+        <div className="wrap">
+          <Reveal className="text-[14px] text-[var(--muted)]">
+            <Link href="/" className="hover:text-[var(--ink)]">Startseite</Link> <span className="mx-2">/</span> <span className="text-[var(--ink)]">Kontakt</span>
+          </Reveal>
+          <div className="mt-10 grid gap-14 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <span className="label">Kontakt</span>
+              <h1 className="display h-xl mt-6">Sprechen wir.</h1>
+              <p className="lead muted mt-8 max-w-[440px]">
+                Schildern Sie uns Ihr Objekt. Wir melden uns persönlich und vereinbaren eine kostenlose Begehung vor Ort.
+              </p>
+              <div className="mt-12 border-t border-[var(--ink)]">
+                {[
+                  ["Telefon", SITE.phone, SITE.phoneHref],
+                  ["E-Mail", SITE.email, `mailto:${SITE.email}`],
+                ].map(([k, v, h]) => (
+                  <a key={k} href={h} className="group flex items-center justify-between border-b border-[var(--line)] py-6">
+                    <span>
+                      <span className="block text-[13px] font-semibold text-[var(--b-600)]">{k}</span>
+                      <span className="display mt-1 block text-[26px]">{v}</span>
+                    </span>
+                    <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
+                  </a>
+                ))}
+                <div className="border-b border-[var(--line)] py-6">
+                  <span className="block text-[13px] font-semibold text-[var(--b-600)]">Einsatzgebiet</span>
+                  <span className="display mt-1 block text-[26px]">{SITE.city} und gesamtes {SITE.region}</span>
+                </div>
               </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="glass rounded-[32px] p-6 md:p-9"><ContactForm /></div>
-          </Reveal>
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+              <div className="bg-white p-7 md:p-10" style={{ borderTop: "4px solid", borderImage: "var(--fade) 1" }}>
+                <div className="display mb-8 text-[30px]">Anfrage stellen</div>
+                <ContactForm />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
       <Faq />

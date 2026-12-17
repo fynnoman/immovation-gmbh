@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Facility Services aus einer Hand: Hausmeisterservice, Reinigung in jeder Form und Hausverwaltung für Wohnanlagen, Eigentümergemeinschaften und Gewerbe im Saarland.",
 };
 
-export const viewport: Viewport = { themeColor: "#0c0907" };
+export const viewport: Viewport = { themeColor: "#f6f2ec" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

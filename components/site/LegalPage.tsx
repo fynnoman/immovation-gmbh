@@ -1,9 +1,10 @@
 export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="light min-h-screen pb-28 pt-[150px]">
-      <div className="wrap max-w-[860px]">
-        <h1 className="display h-lg">{title}</h1>
-        <div className="legal mt-12">{children}</div>
+    <section className="min-h-screen pb-28 pt-[160px]">
+      <div className="wrap max-w-[900px]">
+        <span className="label">Rechtliches</span>
+        <h1 className="display h-lg mt-6">{title}</h1>
+        <div className="legal mt-12 border-t border-[var(--ink)] pt-4">{children}</div>
       </div>
     </section>
   );

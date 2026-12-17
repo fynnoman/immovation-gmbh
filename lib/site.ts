@@ -1,5 +1,7 @@
 export const SITE = {
   name: "Immovation GmbH",
+  legal: "Immovation GmbH in Gründung",
+  legalShort: "Immovation GmbH i. G.",
   short: "Immovation",
   email: "info@immovation.app",
   phone: "+49 151 68488999",

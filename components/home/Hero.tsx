@@ -1,84 +1,96 @@
 "use client";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { Arrow, Check, Sparkle, Wrench, Building } from "@/components/ui/Icons";
-import PhoneMock from "./PhoneMock";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { Arrow } from "@/components/ui/Icons";
+import { SERVICES, SITE, img, PHOTOS } from "@/lib/site";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function Hero() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1.12, 1]);
+
   return (
-    <section className="grain relative overflow-hidden pb-24 pt-[130px] md:pb-32 md:pt-[160px]">
-      <div className="aurora"><span className="a1" /><span className="a2" /><span className="a3" /></div>
-      <div className="grid-lines absolute inset-0" />
-
-      <div className="wrap relative z-10 grid items-center gap-16 lg:grid-cols-[1.3fr_1fr]">
-        <div>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-            <span className="eyebrow"><i />Facility Services im Saarland</span>
-          </motion.div>
-
-          <h1 className="display mt-7" style={{ fontSize: "clamp(52px, 6.7vw, 108px)" }}>
-            {["Ihr Gebäude.", "Perfekt", "betreut."].map((w, i) => (
-              <span key={w} className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className={`block ${i > 0 ? "text-fade" : ""}`}
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.1, delay: 0.1 + i * 0.09, ease }}
-                >
-                  {w}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-
-          <motion.p
-            className="lead muted mt-8 max-w-[520px]"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45, ease }}
-          >
-            Hausmeisterservice, Reinigung und Hausverwaltung aus einer Hand. Ein Partner, ein Ansprechpartner, null Reibungsverluste.
-          </motion.p>
-
-          <motion.div
-            className="mt-10 flex flex-wrap gap-3"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.55, ease }}
-          >
-            <Link href="/kontakt" className="btn btn-bronze">
-              Kostenlose Objektbegehung <Arrow className="arr" />
-            </Link>
-            <a href="#leistungen" className="btn btn-ghost">Leistungen ansehen</a>
-          </motion.div>
-
-          <motion.div
-            className="mt-12 flex flex-wrap gap-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.75 }}
-          >
-            {[
-              [Wrench, "Hausmeister"],
-              [Sparkle, "Reinigung"],
-              [Building, "Hausverwaltung"],
-            ].map(([I, l]) => {
-              const Icon = I as typeof Wrench;
-              return (
-                <span key={l as string} className="chip text-[var(--b-100)]">
-                  <Icon size={15} /> {l as string}
+    <section className="pt-[150px] md:pt-[180px]">
+      <div className="wrap">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="label">
+              Facility Services im {SITE.region}
+            </motion.div>
+            <h1 className="display h-xl mt-7">
+              {["Gebäudedienste,", "auf die Verlass ist."].map((l, i) => (
+                <span key={l} className="block overflow-hidden pb-[0.08em]">
+                  <motion.span
+                    className={`block ${i === 1 ? "text-fade" : ""}`}
+                    initial={{ y: "110%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 1.1, delay: 0.1 + i * 0.1, ease }}
+                  >
+                    {l}
+                  </motion.span>
                 </span>
-              );
-            })}
-            <span className="chip text-[var(--b-200)]"><Check size={14} /> Alles aus einer Hand</span>
+              ))}
+            </h1>
+          </div>
+          <motion.div
+            className="lg:col-span-4 lg:pb-3"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.4, ease }}
+          >
+            <p className="lead muted">
+              Hausmeisterservice, Reinigung und Hausverwaltung aus einer Hand. Für Eigentümergemeinschaften, Vermieter und Unternehmen.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/kontakt" className="btn btn-ink">Objektbegehung anfragen <Arrow className="arr" /></Link>
+              <a href={SITE.phoneHref} className="btn btn-line">Anrufen</a>
+            </div>
           </motion.div>
         </div>
+      </div>
 
-        <div className="relative flex justify-center lg:justify-end">
-          <PhoneMock />
-        </div>
+      <div ref={ref} className="wrap mt-14 md:mt-20">
+        <motion.div
+          className="relative h-[72vh] min-h-[520px] overflow-hidden"
+          initial={{ clipPath: "inset(12% 6% 0% 6%)" }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          transition={{ duration: 1.5, delay: 0.25, ease }}
+        >
+          <motion.div className="absolute inset-[-10%]" style={{ y, scale }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img(PHOTOS.house, 2400)} alt="Gepflegtes Wohnobjekt am Abend" className="photo warm" />
+          </motion.div>
+          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(23,17,12,0.05) 30%, rgba(23,17,12,0.88) 100%), linear-gradient(90deg, rgba(74,46,26,0.45), transparent 55%)" }} />
+
+          <div className="absolute inset-x-0 bottom-0 grid text-[var(--paper)] md:grid-cols-3">
+            {SERVICES.map((s, i) => (
+              <motion.div
+                key={s.slug}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.9 + i * 0.1, ease }}
+              >
+                <Link
+                  href={`/leistungen/${s.slug}`}
+                  className="group relative block border-t border-[rgba(246,242,236,0.25)] p-6 md:border-l md:p-8 md:first:border-l-0"
+                >
+                  <span className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 group-hover:scale-y-100" style={{ background: "linear-gradient(0deg, rgba(168,116,63,0.55), rgba(168,116,63,0))" }} />
+                  <span className="relative flex items-end justify-between gap-4">
+                    <span>
+                      <span className="block text-[13px] text-[var(--b-300)]">{s.kicker}</span>
+                      <span className="display mt-2 block text-[clamp(24px,2.2vw,34px)]">{s.title}</span>
+                    </span>
+                    <Arrow className="shrink-0 transition-transform duration-500 group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

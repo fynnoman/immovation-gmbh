@@ -5,7 +5,9 @@ import { SERVICES, img } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
 import { Arrow, Check } from "@/components/ui/Icons";
 import Process from "@/components/home/Process";
+import Faq from "@/components/home/Faq";
 import CtaContact from "@/components/home/CtaContact";
+import ParallaxImage from "@/components/ui/ParallaxImage";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -26,55 +28,53 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="grain relative overflow-hidden pb-20 pt-[140px] md:pt-[170px]">
-        <div className="aurora"><span className="a1" /><span className="a2" /></div>
-        <div className="grid-lines absolute inset-0" />
-        <div className="wrap relative z-10">
-          <Reveal>
-            <Link href="/#leistungen" className="chip text-[var(--b-200)]">← Alle Leistungen</Link>
+      <section className="pt-[150px] md:pt-[180px]">
+        <div className="wrap">
+          <Reveal className="text-[14px] text-[var(--muted)]">
+            <Link href="/" className="hover:text-[var(--ink)]">Startseite</Link> <span className="mx-2">/</span>
+            <Link href="/#leistungen" className="hover:text-[var(--ink)]">Leistungen</Link> <span className="mx-2">/</span>
+            <span className="text-[var(--ink)]">{s.title}</span>
           </Reveal>
-          <div className="mt-10 grid items-end gap-12 lg:grid-cols-[1.2fr_1fr]">
-            <Reveal>
-              <span className="eyebrow"><i />{s.kicker}</span>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <Reveal className="lg:col-span-8">
+              <span className="label">{s.kicker}</span>
               <h1 className="display h-xl mt-6">{s.title}</h1>
-              <p className="display text-fade mt-4 text-[clamp(28px,3.4vw,52px)]">{s.claim}</p>
+              <p className="display text-fade mt-4 text-[clamp(26px,3vw,46px)]">{s.claim}</p>
             </Reveal>
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="lg:col-span-4 lg:pb-2">
               <p className="lead muted">{s.intro}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/kontakt" className="btn btn-bronze">Angebot anfragen <Arrow className="arr" /></Link>
-              </div>
+              <Link href="/kontakt" className="btn btn-ink mt-8">Objektbegehung anfragen <Arrow className="arr" /></Link>
             </Reveal>
           </div>
-          <Reveal delay={0.15} className="mt-16">
-            <div className="relative h-[46vh] min-h-[340px] overflow-hidden rounded-[36px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(s.photo, 2200)} alt={s.title} className="photo" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(120deg, rgba(109,68,38,0.5), transparent 55%), linear-gradient(0deg, rgba(12,9,7,0.6), transparent 50%)" }} />
-              <div className="absolute bottom-6 left-6 flex flex-wrap gap-2">
-                {s.points.map((p) => (
-                  <span key={p} className="glass flex items-center gap-2 rounded-full px-4 py-2.5 text-[14px]"><Check size={14} /> {p}</span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+        </div>
+        <div className="wrap mt-14">
+          <ParallaxImage src={img(s.photo, 2400)} alt={s.title} className="h-[62vh] min-h-[420px]" />
         </div>
       </section>
 
-      <section className="light py-28 md:py-36">
-        <div className="wrap">
-          <Reveal>
-            <span className="eyebrow"><i />Leistungsumfang</span>
-            <h2 className="display h-md mt-6 max-w-[720px]">Was wir für Sie übernehmen.</h2>
+      <section className="py-28 md:py-36">
+        <div className="wrap grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <div className="lg:sticky lg:top-[140px]">
+              <span className="label">Leistungsumfang</span>
+              <h2 className="display h-md mt-6">Was wir für Sie übernehmen.</h2>
+              <ul className="mt-10 space-y-3">
+                {s.points.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-[16px]">
+                    <span className="grid h-6 w-6 place-items-center text-[var(--paper)]" style={{ background: "var(--b-600)", borderRadius: 2 }}><Check size={13} /></span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
-          <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="border-t border-[var(--ink)] lg:col-span-8">
             {s.items.map((it, i) => (
-              <Reveal key={it.title} delay={i * 0.05}>
-                <div className="card-l group relative h-full overflow-hidden p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(74,46,26,0.35)]">
-                  <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100" style={{ background: "var(--fade)" }} />
-                  <div className="display text-[15px] text-[var(--b-600)]">{String(i + 1).padStart(2, "0")}</div>
-                  <div className="display mt-5 text-[28px]">{it.title}</div>
-                  <p className="muted mt-3 text-[15.5px] leading-relaxed">{it.text}</p>
+              <Reveal key={it.title} delay={i * 0.04}>
+                <div className="group relative grid gap-3 border-b border-[var(--line)] py-9 md:grid-cols-[1fr_1.2fr] md:gap-10">
+                  <span className="absolute bottom-[-1px] left-0 h-[2px] w-full origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100" style={{ background: "var(--fade)" }} />
+                  <div className="display text-[clamp(26px,2.4vw,36px)] transition-colors duration-300 group-hover:text-[var(--b-600)]">{it.title}</div>
+                  <p className="muted text-[16.5px] leading-relaxed">{it.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -84,20 +84,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Process />
 
-      <section className="pb-28">
+      <section className="py-28">
         <div className="wrap">
-          <Reveal><h2 className="display h-sm mb-8">Auch aus einer Hand</h2></Reveal>
-          <div className="grid gap-4 md:grid-cols-2">
+          <Reveal><span className="label">Weitere Leistungen</span></Reveal>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {others.map((o) => (
-              <Link key={o.slug} href={`/leistungen/${o.slug}`} className="zoom tint group relative block h-[320px] overflow-hidden rounded-[30px]">
+              <Link key={o.slug} href={`/leistungen/${o.slug}`} className="group relative block h-[380px] overflow-hidden text-[var(--paper)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(o.photo, 1200)} alt={o.title} className="photo" />
-                <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between p-7">
+                <img src={img(o.photo, 1200)} alt={o.title} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" />
+                <div className="absolute inset-0" style={{ background: "var(--fade-v)" }} />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-8">
                   <div>
-                    <div className="text-[13px] text-[var(--b-200)]">{o.kicker}</div>
-                    <div className="display mt-1 text-[36px]">{o.title}</div>
+                    <div className="text-[13px] text-[var(--b-300)]">{o.kicker}</div>
+                    <div className="display mt-2 text-[40px]">{o.title}</div>
                   </div>
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--ink)] transition-transform duration-500 group-hover:translate-x-1"><Arrow /></span>
+                  <Arrow size={22} className="transition-transform duration-500 group-hover:translate-x-1" />
                 </div>
               </Link>
             ))}
@@ -105,6 +106,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      <Faq />
       <CtaContact />
     </>
   );

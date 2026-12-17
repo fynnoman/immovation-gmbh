@@ -1,57 +1,53 @@
 import Link from "next/link";
 import { SITE, SERVICES } from "@/lib/site";
-import { LogoMark } from "@/components/ui/Logo";
+import Logo from "@/components/ui/Logo";
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--line-d)] bg-[var(--ink)] pt-20">
-      <div className="wrap relative z-10">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <LogoMark size={34} />
+    <footer className="dark">
+      <div className="wrap pt-20">
+        <div className="grid gap-12 border-b border-[var(--line-d)] pb-16 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Logo light />
             <p className="muted mt-6 max-w-[320px] text-[15px] leading-relaxed">
-              Hausmeisterservice, Reinigung und Hausverwaltung aus einer Hand. Für Objekte im gesamten {SITE.region}.
+              Hausmeisterservice, Reinigung und Hausverwaltung aus einer Hand. Für Immobilien im gesamten {SITE.region}.
             </p>
           </div>
-          <div>
-            <div className="mb-4 text-[13px] text-[var(--b-300)]">Leistungen</div>
-            <ul className="space-y-3 text-[15px]">
-              {SERVICES.map((s) => (
-                <li key={s.slug}><Link className="muted transition-colors hover:text-white" href={`/leistungen/${s.slug}`}>{s.title}</Link></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <div className="mb-4 text-[13px] text-[var(--b-300)]">Unternehmen</div>
-            <ul className="space-y-3 text-[15px]">
-              <li><Link className="muted hover:text-white" href="/unternehmen">Über uns</Link></li>
-              <li><Link className="muted hover:text-white" href="/kontakt">Kontakt</Link></li>
-              <li><Link className="muted hover:text-white" href="/impressum">Impressum</Link></li>
-              <li><Link className="muted hover:text-white" href="/datenschutz">Datenschutz</Link></li>
-            </ul>
-          </div>
-          <div>
-            <div className="mb-4 text-[13px] text-[var(--b-300)]">Kontakt</div>
-            <ul className="space-y-3 text-[15px]">
-              <li><a className="muted hover:text-white" href={SITE.phoneHref}>{SITE.phone}</a></li>
-              <li><a className="muted hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-              <li className="muted">{SITE.city} · {SITE.region}</li>
-            </ul>
-          </div>
+          <FCol title="Leistungen" className="md:col-span-2">
+            {SERVICES.map((s) => <FLink key={s.slug} href={`/leistungen/${s.slug}`}>{s.title}</FLink>)}
+          </FCol>
+          <FCol title="Unternehmen" className="md:col-span-2">
+            <FLink href="/unternehmen">Über uns</FLink>
+            <FLink href="/#ablauf">Ablauf</FLink>
+            <FLink href="/kontakt">Kontakt</FLink>
+          </FCol>
+          <FCol title="Kontakt" className="md:col-span-2">
+            <a href={SITE.phoneHref} className="muted hover:text-[var(--paper)]">{SITE.phone}</a>
+            <a href={`mailto:${SITE.email}`} className="muted hover:text-[var(--paper)]">{SITE.email}</a>
+            <span className="muted">{SITE.city} · {SITE.region}</span>
+          </FCol>
+          <FCol title="Rechtliches" className="md:col-span-2">
+            <FLink href="/impressum">Impressum</FLink>
+            <FLink href="/datenschutz">Datenschutz</FLink>
+          </FCol>
         </div>
-        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-[var(--line-d)] py-6 text-[13px] text-[var(--b-100)]/45 md:flex-row">
-          <span>© {new Date().getFullYear()} {SITE.name}</span>
-          <span>Facility Services · {SITE.region}</span>
+        <div className="flex flex-col justify-between gap-2 py-7 text-[13px] text-[rgba(246,242,236,0.45)] md:flex-row">
+          <span>© {new Date().getFullYear()} {SITE.legal}</span>
+          <span>Facility Services · {SITE.city} · {SITE.region}</span>
         </div>
       </div>
-      <div
-        aria-hidden
-        className="display pointer-events-none -mb-[0.2em] select-none text-center text-fade"
-        style={{ fontSize: "clamp(70px, 18.5vw, 300px)", lineHeight: 0.8, opacity: 0.9 }}
-      >
-        immovation
-      </div>
-      <div className="aurora" style={{ top: "40%" }}><span className="a3" /></div>
     </footer>
   );
+}
+
+function FCol({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      <div className="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--b-300)]">{title}</div>
+      <div className="flex flex-col gap-3 text-[15px]">{children}</div>
+    </div>
+  );
+}
+function FLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} className="muted transition-colors hover:text-[var(--paper)]">{children}</Link>;
 }

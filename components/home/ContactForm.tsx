@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { SITE } from "@/lib/site";
-import { Arrow } from "@/components/ui/Icons";
+import { Arrow, Check } from "@/components/ui/Icons";
 
 const topics = ["Hausmeisterservice", "Reinigung", "Hausverwaltung", "Alles aus einer Hand"];
 
@@ -14,8 +14,9 @@ export default function ContactForm() {
     const d = new FormData(e.currentTarget);
     const body = [
       `Name: ${d.get("name")}`,
-      `Firma / Objekt: ${d.get("objekt") || "-"}`,
+      `Telefon: ${d.get("tel") || "-"}`,
       `E-Mail: ${d.get("email")}`,
+      `Firma / Objekt: ${d.get("objekt") || "-"}`,
       `Interesse: ${sel.join(", ") || "-"}`,
       "",
       `${d.get("msg") || ""}`,
@@ -25,8 +26,8 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <div>
-        <div className="mb-3 text-[13px] text-white/55">Wobei dürfen wir helfen?</div>
+      <div className="pb-3">
+        <div className="mb-3 text-[14px] font-semibold">Wobei dürfen wir helfen?</div>
         <div className="flex flex-wrap gap-2">
           {topics.map((t) => {
             const on = sel.includes(t);
@@ -35,29 +36,24 @@ export default function ContactForm() {
                 type="button"
                 key={t}
                 onClick={() => toggle(t)}
-                className="rounded-full px-4 py-2.5 text-[14px] font-medium transition-all duration-300"
-                style={{
-                  background: on ? "var(--fade)" : "rgba(255,245,235,0.06)",
-                  border: `1px solid ${on ? "transparent" : "rgba(255,235,215,0.1)"}`,
-                  color: on ? "#fff" : "var(--b-100)",
-                }}
+                className="inline-flex h-11 items-center gap-2 border px-4 text-[14px] font-medium transition-all duration-300"
+                style={{ borderRadius: 3, background: on ? "var(--ink)" : "#fff", color: on ? "var(--paper)" : "var(--ink)", borderColor: on ? "var(--ink)" : "var(--line)" }}
               >
-                {t}
+                {on && <Check size={13} />} {t}
               </button>
             );
           })}
         </div>
       </div>
-      <div className="grid gap-3 pt-3 sm:grid-cols-2">
-        <input required name="name" className="field" placeholder="Ihr Name" autoComplete="name" />
-        <input required type="email" name="email" className="field" placeholder="E-Mail" autoComplete="email" />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <input required name="name" className="field" placeholder="Name *" autoComplete="name" />
+        <input name="tel" className="field" placeholder="Telefon" autoComplete="tel" />
       </div>
-      <input name="objekt" className="field" placeholder="Firma oder Objekt (optional)" />
-      <textarea name="msg" className="field" placeholder="Erzählen Sie uns kurz von Ihrem Objekt" />
-      <button className="btn btn-bronze w-full !h-[58px] !text-[16px]">
-        Anfrage senden <Arrow className="arr" />
-      </button>
-      <p className="pt-1 text-center text-[12.5px] text-white/40">Unverbindlich. Wir melden uns persönlich bei Ihnen.</p>
+      <input required type="email" name="email" className="field" placeholder="E-Mail *" autoComplete="email" />
+      <input name="objekt" className="field" placeholder="Firma oder Objektadresse" />
+      <textarea name="msg" className="field" placeholder="Ihre Nachricht" />
+      <button className="btn btn-ink w-full !h-[58px]">Anfrage senden <Arrow className="arr" /></button>
+      <p className="muted pt-1 text-[12.5px]">Unverbindlich. Mit dem Absenden öffnet sich Ihr E-Mail-Programm. Hinweise zum Datenschutz finden Sie in unserer Datenschutzerklärung.</p>
     </form>
   );
 }
