@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Unternehmen", description: `${SITE.l
 export default function Unternehmen() {
   return (
     <>
-      <section className="pt-[150px] md:pt-[180px]">
+      <section className="pt-[130px] md:pt-[180px]">
         <div className="wrap">
           <Reveal className="text-[14px] text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--ink)]">Startseite</Link> <span className="mx-2">/</span> <span className="text-[var(--ink)]">Unternehmen</span>
@@ -31,11 +31,11 @@ export default function Unternehmen() {
           </div>
         </div>
         <div className="wrap mt-14">
-          <ParallaxImage src={img(PHOTOS.towers, 2400)} alt="" className="h-[58vh] min-h-[400px]" />
+          <ParallaxImage src={img(PHOTOS.towers, 2400)} alt="" className="h-[44svh] min-h-[300px] md:h-[58vh] md:min-h-[400px]" />
         </div>
       </section>
 
-      <section className="py-28 md:py-36">
+      <section className="py-20 md:py-36">
         <div className="wrap grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4"><span className="label">Unsere Idee</span></Reveal>
           <Reveal delay={0.05} className="grid gap-8 md:grid-cols-2 lg:col-span-8">

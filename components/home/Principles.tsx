@@ -11,7 +11,7 @@ const items = [
 
 export default function Principles() {
   return (
-    <section className="py-28 md:py-36">
+    <section className="py-20 md:py-36">
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
@@ -25,10 +25,10 @@ export default function Principles() {
           </Reveal>
           <div className="grid border-l border-t border-[var(--line)] sm:grid-cols-2 lg:col-span-7">
             {items.map((it, k) => (
-              <Reveal key={it.t} delay={k * 0.06} className="group relative overflow-hidden border-b border-r border-[var(--line)] p-8 md:p-10">
+              <Reveal key={it.t} delay={k * 0.06} className="group relative overflow-hidden border-b border-r border-[var(--line)] p-6 md:p-10">
                 <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100" style={{ background: "var(--fade)" }} />
                 <it.i size={28} className="text-[var(--b-600)]" />
-                <div className="display mt-14 text-[30px]">{it.t}</div>
+                <div className="display mt-6 text-[26px] md:mt-14 md:text-[30px]">{it.t}</div>
                 <p className="muted mt-3 text-[15.5px] leading-relaxed">{it.s}</p>
               </Reveal>
             ))}

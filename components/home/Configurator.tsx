@@ -41,7 +41,7 @@ export default function Configurator() {
   }
 
   return (
-    <section className="py-28 md:py-36" style={{ background: "var(--paper-2)" }}>
+    <section className="py-20 md:py-36" style={{ background: "var(--paper-2)" }}>
       <div className="wrap">
         <Reveal className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -53,7 +53,7 @@ export default function Configurator() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
+        <div className="mt-10 grid gap-10 md:mt-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Step n="Objektart">
               <div className="flex flex-wrap gap-2">
@@ -84,7 +84,7 @@ export default function Configurator() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="sticky top-[110px] bg-white p-7 shadow-[0_40px_80px_-40px_rgba(46,28,16,0.35)] md:p-9" style={{ borderTop: "4px solid", borderImage: "var(--fade) 1" }}>
+            <div id="paket" className="sticky top-[110px] scroll-mt-24 bg-white p-6 shadow-[0_40px_80px_-40px_rgba(46,28,16,0.35)] md:p-9" style={{ borderTop: "4px solid", borderImage: "var(--fade) 1" }}>
               <div className="flex items-start justify-between">
                 <div>
                   <div className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--b-600)]">Leistungsübersicht</div>
@@ -133,8 +133,8 @@ export default function Configurator() {
 
 function Step({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <div className="hair-t grid gap-4 py-7 md:grid-cols-[180px_1fr]">
-      <div className="pt-2 text-[15px] font-semibold">{n}</div>
+    <div className="hair-t grid gap-3 py-6 md:grid-cols-[180px_1fr] md:gap-4 md:py-7">
+      <div className="text-[15px] font-semibold md:pt-2">{n}</div>
       <div>{children}</div>
     </div>
   );

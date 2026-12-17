@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SERVICES, img } from "@/lib/site";
+import { SERVICES, img, hy } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
 import { Arrow, Check } from "@/components/ui/Icons";
 import Process from "@/components/home/Process";
@@ -28,7 +28,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="pt-[150px] md:pt-[180px]">
+      <section className="pt-[130px] md:pt-[180px]">
         <div className="wrap">
           <Reveal className="text-[14px] text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--ink)]">Startseite</Link> <span className="mx-2">/</span>
@@ -38,21 +38,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-8">
               <span className="label">{s.kicker}</span>
-              <h1 className="display h-xl mt-6">{s.title}</h1>
+              <h1 className="display h-xl mt-6" style={{ hyphens: "manual" }}>{hy(s.title)}</h1>
               <p className="display text-fade mt-4 text-[clamp(26px,3vw,46px)]">{s.claim}</p>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-4 lg:pb-2">
               <p className="lead muted">{s.intro}</p>
-              <Link href="/kontakt" className="btn btn-ink mt-8">Objektbegehung anfragen <Arrow className="arr" /></Link>
+              <Link href="/kontakt" className="btn btn-ink mt-8 w-full sm:w-auto">Objektbegehung anfragen <Arrow className="arr" /></Link>
             </Reveal>
           </div>
         </div>
         <div className="wrap mt-14">
-          <ParallaxImage src={img(s.photo, 2400)} alt={s.title} className="h-[62vh] min-h-[420px]" />
+          <ParallaxImage src={img(s.photo, 2400)} alt={s.title} className="h-[46svh] min-h-[320px] md:h-[62vh] md:min-h-[420px]" />
         </div>
       </section>
 
-      <section className="py-28 md:py-36">
+      <section className="py-20 md:py-36">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <div className="lg:sticky lg:top-[140px]">
@@ -84,19 +84,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Process />
 
-      <section className="py-28">
+      <section className="py-20 md:py-28">
         <div className="wrap">
           <Reveal><span className="label">Weitere Leistungen</span></Reveal>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {others.map((o) => (
-              <Link key={o.slug} href={`/leistungen/${o.slug}`} className="group relative block h-[380px] overflow-hidden text-[var(--paper)]">
+              <Link key={o.slug} href={`/leistungen/${o.slug}`} className="group relative block h-[280px] overflow-hidden text-[var(--paper)] md:h-[380px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img(o.photo, 1200)} alt={o.title} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" />
                 <div className="absolute inset-0" style={{ background: "var(--fade-v)" }} />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-8">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
                   <div>
                     <div className="text-[13px] text-[var(--b-300)]">{o.kicker}</div>
-                    <div className="display mt-2 text-[40px]">{o.title}</div>
+                    <div className="display mt-2 text-[30px] md:text-[40px]">{o.title}</div>
                   </div>
                   <Arrow size={22} className="transition-transform duration-500 group-hover:translate-x-1" />
                 </div>

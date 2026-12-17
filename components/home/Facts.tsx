@@ -14,7 +14,7 @@ const rows: [string, string][] = [
 
 export default function Facts() {
   return (
-    <section className="bg-white py-28 md:py-36">
+    <section className="bg-white py-20 md:py-36">
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <span className="label">Auf einen Blick</span>

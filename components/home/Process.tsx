@@ -17,7 +17,7 @@ function Step({ i, n, p, t, s }: { i: number; n: number; p: MotionValue<number>;
   const o = useTransform(p, [a - 0.12, a, a + 0.18], [0.25, 1, i === n - 1 ? 1 : 0.35]);
   const dot = useTransform(p, [a - 0.05, a], ["var(--line-d)", "#c39563"]);
   return (
-    <motion.div style={{ opacity: o }} className="relative pb-16 pl-10 md:pl-14">
+    <motion.div style={{ opacity: o }} className="relative pb-12 pl-8 md:pb-16 md:pl-14">
       <motion.span style={{ background: dot }} className="absolute left-[-6px] top-[14px] h-[13px] w-[13px] rounded-full" />
       <div className="display text-[clamp(34px,4.2vw,64px)]">{t}</div>
       <p className="mt-3 max-w-[520px] text-[16.5px] leading-relaxed text-[rgba(246,242,236,0.7)]">{s}</p>
@@ -31,14 +31,14 @@ export default function Process() {
   const h = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="ablauf" className="dark py-28 md:py-40">
+    <section id="ablauf" className="dark py-20 md:py-40">
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[140px]">
             <span className="label">Ablauf</span>
             <h2 className="display h-lg mt-6">So starten wir zusammen.</h2>
             <p className="lead muted mt-6 max-w-[420px]">Vom ersten Gespräch bis zur laufenden Betreuung. Ohne Lücke, ohne Aufwand für Sie.</p>
-            <Link href="/kontakt" className="btn btn-paper mt-10">Erstgespräch vereinbaren <Arrow className="arr" /></Link>
+            <Link href="/kontakt" className="btn btn-paper mt-8 w-full sm:w-auto md:mt-10">Erstgespräch vereinbaren <Arrow className="arr" /></Link>
           </div>
         </div>
         <div ref={ref} className="relative lg:col-span-7">

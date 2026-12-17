@@ -5,9 +5,9 @@ import Logo from "@/components/ui/Logo";
 export default function SiteFooter() {
   return (
     <footer className="dark">
-      <div className="wrap pt-20">
-        <div className="grid gap-12 border-b border-[var(--line-d)] pb-16 md:grid-cols-12">
-          <div className="md:col-span-4">
+      <div className="wrap pt-16 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[var(--line-d)] pb-14 md:grid-cols-12 md:gap-12 md:pb-16">
+          <div className="col-span-2 md:col-span-4">
             <Logo light />
             <p className="muted mt-6 max-w-[320px] text-[15px] leading-relaxed">
               Hausmeisterservice, Reinigung und Hausverwaltung aus einer Hand. Für Immobilien im gesamten {SITE.region}.
@@ -21,7 +21,7 @@ export default function SiteFooter() {
             <FLink href="/#ablauf">Ablauf</FLink>
             <FLink href="/kontakt">Kontakt</FLink>
           </FCol>
-          <FCol title="Kontakt" className="md:col-span-2">
+          <FCol title="Kontakt" className="col-span-2 md:col-span-2">
             <a href={SITE.phoneHref} className="muted hover:text-[var(--paper)]">{SITE.phone}</a>
             <a href={`mailto:${SITE.email}`} className="muted hover:text-[var(--paper)]">{SITE.email}</a>
             <span className="muted">{SITE.city} · {SITE.region}</span>
@@ -31,7 +31,7 @@ export default function SiteFooter() {
             <FLink href="/datenschutz">Datenschutz</FLink>
           </FCol>
         </div>
-        <div className="flex flex-col justify-between gap-2 py-7 text-[13px] text-[rgba(246,242,236,0.45)] md:flex-row">
+        <div className="flex flex-col justify-between gap-2 pb-28 pt-7 md:pb-7 text-[13px] text-[rgba(246,242,236,0.45)] md:flex-row">
           <span>© {new Date().getFullYear()} {SITE.legal}</span>
           <span>Facility Services · {SITE.city} · {SITE.region}</span>
         </div>

@@ -8,7 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="py-28 md:py-36">
+    <section className="py-20 md:py-36">
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <span className="label">Fragen</span>

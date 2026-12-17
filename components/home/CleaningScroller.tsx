@@ -34,9 +34,9 @@ export default function CleaningScroller() {
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section ref={section} className="dark relative" style={{ height: `calc(100vh + ${dist}px)` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <div className="wrap mb-10 flex items-end justify-between gap-8 pt-16">
+    <section ref={section} className="dark relative" style={{ height: `calc(100svh + ${dist}px)` }}>
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div className="wrap mb-6 flex items-end justify-between gap-8 pt-16 md:mb-10">
           <div>
             <span className="label">Reinigung</span>
             <h2 className="display h-lg mt-5">Jede Fläche.<br /><span className="text-fade">Jeder Anspruch.</span></h2>
@@ -49,20 +49,20 @@ export default function CleaningScroller() {
             <Link
               key={c.t}
               href="/leistungen/reinigung"
-              className="group relative h-[52vh] min-h-[380px] w-[78vw] shrink-0 overflow-hidden sm:w-[420px]"
+              className="group relative h-[50svh] min-h-[340px] w-[80vw] shrink-0 overflow-hidden sm:w-[420px] md:h-[52vh] md:min-h-[380px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img(c.p, 900)} alt={c.t} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" style={{ transitionTimingFunction: "var(--ease)" }} />
               <div className="absolute inset-0" style={{ background: "var(--fade-v)" }} />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <div className="display text-[30px]">{c.t}</div>
+                <div className="display text-[26px] md:text-[30px]">{c.t}</div>
                 <p className="mt-2 max-w-[340px] text-[14.5px] leading-relaxed text-[rgba(246,242,236,0.72)]">{c.s}</p>
               </div>
             </Link>
           ))}
         </motion.div>
 
-        <div className="wrap mt-10">
+        <div className="wrap mt-6 md:mt-10">
           <div className="h-[2px] w-full bg-[var(--line-d)]">
             <motion.div className="h-full" style={{ width: bar, background: "var(--fade)" }} />
           </div>

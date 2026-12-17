@@ -10,6 +10,9 @@ export const SITE = {
   region: "Saarland",
 };
 
+export const hy = (t: string) =>
+  t.replace("Hausmeisterservice", "Hausmeister\u00adservice").replace("Hausverwaltung", "Haus\u00adverwaltung");
+
 export const img = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
 

@@ -22,7 +22,7 @@ export default function Statement() {
   const highlight = new Set(["Verantwortung", "Hand,", "Wert"]);
 
   return (
-    <section className="dark py-28 md:py-44">
+    <section className="dark py-20 md:py-44">
       <div className="wrap grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-3"><span className="label">Unser Anspruch</span></div>
         <div ref={ref} className="display lg:col-span-9" style={{ fontSize: "clamp(30px, 3.7vw, 60px)", lineHeight: 1.12, letterSpacing: "-0.03em" }}>

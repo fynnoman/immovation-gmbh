@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Kontakt", description: "Kostenlose O
 export default function Kontakt() {
   return (
     <>
-      <section className="pb-28 pt-[150px] md:pt-[180px]">
+      <section className="pb-20 pt-[130px] md:pt-[180px]">
         <div className="wrap">
           <Reveal className="text-[14px] text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--ink)]">Startseite</Link> <span className="mx-2">/</span> <span className="text-[var(--ink)]">Kontakt</span>
@@ -31,19 +31,19 @@ export default function Kontakt() {
                   <a key={k} href={h} className="group flex items-center justify-between border-b border-[var(--line)] py-6">
                     <span>
                       <span className="block text-[13px] font-semibold text-[var(--b-600)]">{k}</span>
-                      <span className="display mt-1 block text-[26px]">{v}</span>
+                      <span className="display mt-1 block text-[22px] md:text-[26px]">{v}</span>
                     </span>
                     <Arrow className="transition-transform duration-500 group-hover:translate-x-1" />
                   </a>
                 ))}
                 <div className="border-b border-[var(--line)] py-6">
                   <span className="block text-[13px] font-semibold text-[var(--b-600)]">Einsatzgebiet</span>
-                  <span className="display mt-1 block text-[26px]">{SITE.city} und gesamtes {SITE.region}</span>
+                  <span className="display mt-1 block text-[22px] md:text-[26px]">{SITE.city} und gesamtes {SITE.region}</span>
                 </div>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-              <div className="bg-white p-7 md:p-10" style={{ borderTop: "4px solid", borderImage: "var(--fade) 1" }}>
+              <div className="bg-white p-5 md:p-10" style={{ borderTop: "4px solid", borderImage: "var(--fade) 1" }}>
                 <div className="display mb-8 text-[30px]">Anfrage stellen</div>
                 <ContactForm />
               </div>

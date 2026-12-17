@@ -14,7 +14,7 @@ export default function Hero() {
   const scale = useTransform(scrollYProgress, [0, 0.5], [1.12, 1]);
 
   return (
-    <section className="pt-[150px] md:pt-[180px]">
+    <section className="pt-[130px] md:pt-[180px]">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -45,7 +45,7 @@ export default function Hero() {
             <p className="lead muted">
               Hausmeisterservice, Reinigung und Hausverwaltung aus einer Hand. Für Eigentümergemeinschaften, Vermieter und Unternehmen.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="/kontakt" className="btn btn-ink">Objektbegehung anfragen <Arrow className="arr" /></Link>
               <a href={SITE.phoneHref} className="btn btn-line">Anrufen</a>
             </div>
@@ -53,9 +53,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <div ref={ref} className="wrap mt-14 md:mt-20">
+      <div ref={ref} className="wrap mt-12 md:mt-20">
         <motion.div
-          className="relative h-[72vh] min-h-[520px] overflow-hidden"
+          className="relative h-[66svh] min-h-[500px] overflow-hidden md:h-[72vh] md:min-h-[520px]"
           initial={{ clipPath: "inset(12% 6% 0% 6%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.5, delay: 0.25, ease }}
@@ -76,13 +76,13 @@ export default function Hero() {
               >
                 <Link
                   href={`/leistungen/${s.slug}`}
-                  className="group relative block border-t border-[rgba(246,242,236,0.25)] p-6 md:border-l md:p-8 md:first:border-l-0"
+                  className="group relative block border-t border-[rgba(246,242,236,0.25)] px-5 py-4 md:border-l md:p-8 md:first:border-l-0"
                 >
                   <span className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 group-hover:scale-y-100" style={{ background: "linear-gradient(0deg, rgba(168,116,63,0.55), rgba(168,116,63,0))" }} />
                   <span className="relative flex items-end justify-between gap-4">
                     <span>
-                      <span className="block text-[13px] text-[var(--b-300)]">{s.kicker}</span>
-                      <span className="display mt-2 block text-[clamp(24px,2.2vw,34px)]">{s.title}</span>
+                      <span className="hidden text-[13px] text-[var(--b-300)] md:block">{s.kicker}</span>
+                      <span className="display block text-[24px] md:mt-2 md:text-[clamp(24px,2.2vw,34px)]">{s.title}</span>
                     </span>
                     <Arrow className="shrink-0 transition-transform duration-500 group-hover:translate-x-1" />
                   </span>

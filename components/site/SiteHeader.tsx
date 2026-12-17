@@ -51,7 +51,7 @@ export default function SiteHeader() {
           borderBottom: "1px solid var(--line)",
         }}
       >
-        <div className="wrap flex h-[76px] items-center justify-between">
+        <div className="wrap flex h-[64px] items-center justify-between md:h-[76px]">
           <Logo />
           <nav className="hidden h-full items-center text-[15px] font-medium lg:flex">
             <button
@@ -150,7 +150,7 @@ export default function SiteHeader() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease }}
-            className="dark fixed inset-0 z-[60] flex flex-col p-5"
+            className="dark fixed inset-0 z-[60] flex flex-col overflow-y-auto p-5 pb-[max(20px,env(safe-area-inset-bottom))]"
           >
             <div className="flex items-center justify-between">
               <Logo light />
@@ -166,7 +166,7 @@ export default function SiteHeader() {
                 ["Kontakt", "/kontakt"],
               ].map(([l, h], i) => (
                 <motion.div key={h} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + 0.05 * i, duration: 0.6, ease }}>
-                  <Link href={h} onClick={() => setOpen(false)} className="display hair-b block py-4 text-[32px]">{l}</Link>
+                  <Link href={h} onClick={() => setOpen(false)} className="display hair-b block py-3.5 text-[30px]">{l}</Link>
                 </motion.div>
               ))}
             </nav>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { SERVICES, img, type Service } from "@/lib/site";
+import { SERVICES, img, hy, type Service } from "@/lib/site";
 import { Arrow } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
 
@@ -16,9 +16,9 @@ function Block({ s, onActive }: { s: Service; onActive: () => void }) {
   }, [inView, onActive]);
 
   return (
-    <div ref={ref} className="hair-t py-14 md:py-20">
+    <div ref={ref} className="hair-t py-12 md:py-20">
       <div className="label">{s.kicker}</div>
-      <h3 className="display h-lg mt-5">{s.title}</h3>
+      <h3 className="display h-lg mt-5" style={{ hyphens: "manual" }}>{hy(s.title)}</h3>
       <p className="display mt-3 text-[clamp(22px,2vw,30px)] text-[var(--b-600)]">{s.claim}</p>
       <p className="lead muted mt-6 max-w-[560px]">{s.intro}</p>
 
@@ -36,7 +36,7 @@ function Block({ s, onActive }: { s: Service; onActive: () => void }) {
           </li>
         ))}
       </ul>
-      <Link href={`/leistungen/${s.slug}`} className="btn btn-ink mt-10">
+      <Link href={`/leistungen/${s.slug}`} className="btn btn-ink mt-8 w-full sm:w-auto md:mt-10">
         Mehr zu {s.title} <Arrow className="arr" />
       </Link>
     </div>
@@ -47,7 +47,7 @@ export default function ServicesSticky() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="leistungen" className="py-28 md:py-36">
+    <section id="leistungen" className="py-20 md:py-36">
       <div className="wrap">
         <Reveal className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5"><span className="label">Leistungen</span>
