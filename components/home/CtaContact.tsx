@@ -7,7 +7,7 @@ export default function CtaContact() {
   return (
     <section className="relative overflow-hidden text-[var(--paper)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={img(PHOTOS.apartmentsBlue, 2200)} alt="" className="photo" style={{ filter: "grayscale(1) contrast(1.1)" }} />
+      <img loading="lazy" decoding="async" src={img(PHOTOS.apartmentsBlue, 2200)} alt="" className="photo" style={{ filter: "grayscale(1) contrast(1.1)" }} />
       <div className="absolute inset-0" style={{ background: "linear-gradient(120deg, rgba(46,28,16,0.97) 0%, rgba(109,68,38,0.9) 50%, rgba(168,116,63,0.82) 100%)" }} />
       <div className="wrap relative grid gap-12 py-20 md:py-36 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-7">

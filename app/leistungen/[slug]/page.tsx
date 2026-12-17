@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SERVICES, img, hy } from "@/lib/site";
+import { SERVICES, img, hy, FAQ as FAQ_GENERAL } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
 import { Arrow, Check } from "@/components/ui/Icons";
 import Process from "@/components/home/Process";
 import Faq from "@/components/home/Faq";
 import CtaContact from "@/components/home/CtaContact";
 import ParallaxImage from "@/components/ui/ParallaxImage";
+import JsonLd from "@/components/seo/JsonLd";
+import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -17,7 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: `${s.title} im Saarland`, description: s.intro };
+  const path = `/leistungen/${s.slug}`;
+  return {
+    title: s.seoTitle,
+    description: s.seoDescription,
+    alternates: { canonical: path },
+    openGraph: { title: `${s.seoTitle} · Immovation`, description: s.seoDescription, url: path, images: [{ url: img(s.photo, 1200), width: 1200, height: 800, alt: s.title }] },
+  };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,6 +36,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <JsonLd
+        data={[
+          serviceSchema(s),
+          faqSchema(s.faq, `/leistungen/${s.slug}`),
+          breadcrumbSchema([
+            { name: "Startseite", path: "/" },
+            { name: "Leistungen", path: "/#leistungen" },
+            { name: s.title, path: `/leistungen/${s.slug}` },
+          ]),
+        ]}
+      />
       <section className="pt-[130px] md:pt-[180px]">
         <div className="wrap">
           <Reveal className="text-[14px] text-[var(--muted)]">
@@ -91,7 +110,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {others.map((o) => (
               <Link key={o.slug} href={`/leistungen/${o.slug}`} className="group relative block h-[280px] overflow-hidden text-[var(--paper)] md:h-[380px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(o.photo, 1200)} alt={o.title} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" />
+                <img loading="lazy" decoding="async" src={img(o.photo, 1200)} alt={o.title} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" />
                 <div className="absolute inset-0" style={{ background: "var(--fade-v)" }} />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-8">
                   <div>
@@ -106,7 +125,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <Faq />
+      <Faq items={[...s.faq, ...FAQ_GENERAL.slice(0, 2)]} title={`Fragen zu ${s.title}.`} />
       <CtaContact />
     </>
   );

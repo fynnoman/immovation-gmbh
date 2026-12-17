@@ -19,7 +19,7 @@ export default function Principles() {
             <h2 className="display h-lg mt-6">Wofür wir einstehen.</h2>
             <div className="relative mt-10 hidden h-[360px] overflow-hidden lg:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(PHOTOS.plans, 1200)} alt="" className="photo warm" />
+              <img loading="lazy" decoding="async" src={img(PHOTOS.plans, 1200)} alt="" className="photo warm" />
               <div className="absolute inset-0" style={{ background: "linear-gradient(130deg, rgba(74,46,26,0.5), transparent 60%)" }} />
             </div>
           </Reveal>

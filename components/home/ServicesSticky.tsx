@@ -25,7 +25,7 @@ function Block({ s, onActive }: { s: Service; onActive: () => void }) {
       {/* mobile image */}
       <div className="relative mt-8 h-[260px] overflow-hidden lg:hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img(s.photo, 1000)} alt={s.title} className="photo warm" />
+        <img loading="lazy" decoding="async" src={img(s.photo, 1000)} alt={s.title} className="photo warm" />
       </div>
 
       <ul className="mt-10 grid sm:grid-cols-2">
@@ -71,7 +71,7 @@ export default function ServicesSticky() {
                   transition={{ duration: 0.9, ease }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img(SERVICES[active].photo, 1400)} alt="" className="photo warm" />
+                  <img loading="lazy" decoding="async" src={img(SERVICES[active].photo, 1400)} alt="" className="photo warm" />
                   <div className="absolute inset-0" style={{ background: "var(--fade-v)" }} />
                 </motion.div>
               </AnimatePresence>

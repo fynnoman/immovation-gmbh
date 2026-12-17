@@ -16,7 +16,7 @@ export default function ParallaxImage({ src, alt, className }: { src: string; al
     >
       <motion.div className="absolute inset-[-12%]" style={{ y }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} className="photo warm" />
+        <img loading="lazy" decoding="async" src={src} alt={alt} className="photo warm" />
       </motion.div>
       <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(74,46,26,0.35), transparent 50%)" }} />
     </motion.div>

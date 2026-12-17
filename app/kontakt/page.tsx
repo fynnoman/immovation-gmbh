@@ -5,12 +5,19 @@ import ContactForm from "@/components/home/ContactForm";
 import { SITE } from "@/lib/site";
 import Faq from "@/components/home/Faq";
 import { Arrow } from "@/components/ui/Icons";
+import JsonLd from "@/components/seo/JsonLd";
+import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = { title: "Kontakt", description: "Kostenlose Objektbegehung anfragen: Hausmeisterservice, Reinigung und Hausverwaltung im Saarland." };
+export const metadata: Metadata = {
+  title: "Kontakt & kostenlose Objektbegehung",
+  description: "Kontakt zu Immovation: Telefon +49 151 68488999, info@immovation.app. Kostenlose Objektbegehung für Hausmeisterservice, Reinigung und Hausverwaltung.",
+  alternates: { canonical: "/kontakt" },
+};
 
 export default function Kontakt() {
   return (
     <>
+      <JsonLd data={[webPageSchema("ContactPage", "/kontakt", "Kontakt", metadata.description as string), breadcrumbSchema([{ name: "Startseite", path: "/" }, { name: "Kontakt", path: "/kontakt" }])]} />
       <section className="pb-20 pt-[130px] md:pt-[180px]">
         <div className="wrap">
           <Reveal className="text-[14px] text-[var(--muted)]">

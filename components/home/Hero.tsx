@@ -62,7 +62,7 @@ export default function Hero() {
         >
           <motion.div className="absolute inset-[-10%]" style={{ y, scale }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(PHOTOS.house, 2400)} alt="Gepflegtes Wohnobjekt am Abend" className="photo warm" />
+            <img src={img(PHOTOS.house, 2400)} alt="Gepflegtes Wohnobjekt am Abend" className="photo warm" fetchPriority="high" />
           </motion.div>
           <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(23,17,12,0.05) 30%, rgba(23,17,12,0.88) 100%), linear-gradient(90deg, rgba(74,46,26,0.45), transparent 55%)" }} />
 

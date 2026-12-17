@@ -19,6 +19,7 @@ export default function SiteFooter() {
           <FCol title="Unternehmen" className="md:col-span-2">
             <FLink href="/unternehmen">Über uns</FLink>
             <FLink href="/#ablauf">Ablauf</FLink>
+            <FLink href="/einsatzgebiet">Einsatzgebiet</FLink>
             <FLink href="/kontakt">Kontakt</FLink>
           </FCol>
           <FCol title="Kontakt" className="col-span-2 md:col-span-2">

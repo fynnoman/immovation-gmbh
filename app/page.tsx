@@ -8,10 +8,14 @@ import Principles from "@/components/home/Principles";
 import Facts from "@/components/home/Facts";
 import Faq from "@/components/home/Faq";
 import CtaContact from "@/components/home/CtaContact";
+import JsonLd from "@/components/seo/JsonLd";
+import { FAQ, SITE } from "@/lib/site";
+import { faqSchema, webPageSchema } from "@/lib/schema";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={[webPageSchema("WebPage", "/", "Hausmeisterservice, Reinigung & Hausverwaltung im Saarland", SITE.description), faqSchema(FAQ, "/")]} />
       <Hero />
       <Statement />
       <ServicesSticky />

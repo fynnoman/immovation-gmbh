@@ -5,18 +5,18 @@ import { FAQ } from "@/lib/site";
 import { Plus } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
 
-export default function Faq() {
+export default function Faq({ items = FAQ, title = "Häufige Fragen." }: { items?: { q: string; a: string }[]; title?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="py-20 md:py-36">
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <span className="label">Fragen</span>
-          <h2 className="display h-md mt-6">Häufige Fragen.</h2>
+          <h2 className="display h-md mt-6">{title}</h2>
           <p className="muted mt-5 max-w-[340px] text-[16.5px] leading-relaxed">Ihre Frage ist nicht dabei? Rufen Sie uns an oder schreiben Sie uns.</p>
         </Reveal>
         <div className="border-t border-[var(--ink)] lg:col-span-8">
-          {FAQ.map((f, i) => {
+          {items.map((f, i) => {
             const on = open === i;
             return (
               <div key={f.q} className="border-b border-[var(--line)]">

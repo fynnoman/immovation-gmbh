@@ -7,12 +7,19 @@ import Principles from "@/components/home/Principles";
 import Facts from "@/components/home/Facts";
 import CtaContact from "@/components/home/CtaContact";
 import ParallaxImage from "@/components/ui/ParallaxImage";
+import JsonLd from "@/components/seo/JsonLd";
+import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 
-export const metadata: Metadata = { title: "Unternehmen", description: `${SITE.legal}: Facility Services aus einer Hand im ${SITE.region}.` };
+export const metadata: Metadata = {
+  title: "Über uns · Facility Services aus Saarlouis",
+  description: `Die ${SITE.legal} vereint Hausmeisterservice, Gebäudereinigung und Hausverwaltung unter einem Dach. Von ${SITE.city} aus für das gesamte ${SITE.region}.`,
+  alternates: { canonical: "/unternehmen" },
+};
 
 export default function Unternehmen() {
   return (
     <>
+      <JsonLd data={[webPageSchema("AboutPage", "/unternehmen", "Unternehmen", metadata.description as string), breadcrumbSchema([{ name: "Startseite", path: "/" }, { name: "Unternehmen", path: "/unternehmen" }])]} />
       <section className="pt-[130px] md:pt-[180px]">
         <div className="wrap">
           <Reveal className="text-[14px] text-[var(--muted)]">

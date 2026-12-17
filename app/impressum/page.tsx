@@ -1,7 +1,7 @@
 import LegalPage from "@/components/site/LegalPage";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "Impressum", robots: { index: false } };
+export const metadata = { title: "Impressum", robots: { index: false, follow: true }, alternates: { canonical: "/impressum" } };
 
 export default function Impressum() {
   return (

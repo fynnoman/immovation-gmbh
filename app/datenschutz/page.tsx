@@ -1,7 +1,7 @@
 import LegalPage from "@/components/site/LegalPage";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "Datenschutz", robots: { index: false } };
+export const metadata = { title: "Datenschutz", robots: { index: false, follow: true }, alternates: { canonical: "/datenschutz" } };
 
 export default function Datenschutz() {
   return (

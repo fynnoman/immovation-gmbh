@@ -52,7 +52,7 @@ export default function CleaningScroller() {
               className="group relative h-[50svh] min-h-[340px] w-[80vw] shrink-0 overflow-hidden sm:w-[420px] md:h-[52vh] md:min-h-[380px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(c.p, 900)} alt={c.t} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" style={{ transitionTimingFunction: "var(--ease)" }} />
+              <img loading="lazy" decoding="async" src={img(c.p, 900)} alt={c.t} className="photo warm transition-transform duration-[1.4s] group-hover:scale-105" style={{ transitionTimingFunction: "var(--ease)" }} />
               <div className="absolute inset-0" style={{ background: "var(--fade-v)" }} />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <div className="display text-[26px] md:text-[30px]">{c.t}</div>

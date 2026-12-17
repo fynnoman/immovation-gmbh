@@ -8,7 +8,16 @@ export const SITE = {
   phoneHref: "tel:+4915168488999",
   city: "Saarlouis",
   region: "Saarland",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://immovation.app").replace(/\/$/, ""),
+  description:
+    "Hausmeisterservice, Gebäudereinigung und Hausverwaltung aus einer Hand für Eigentümergemeinschaften, Vermieter und Unternehmen in Saarlouis und im Saarland.",
 };
+
+export const AREAS = [
+  "Saarlouis", "Saarbrücken", "Völklingen", "Dillingen/Saar", "Merzig", "Lebach", "Saarwellingen",
+  "Wadgassen", "Bous", "Ensdorf", "Schwalbach", "Überherrn", "Rehlingen-Siersburg", "Neunkirchen",
+  "Homburg", "St. Ingbert", "Sulzbach", "Püttlingen", "Heusweiler", "Riegelsberg", "St. Wendel",
+];
 
 export const hy = (t: string) =>
   t.replace("Hausmeisterservice", "Hausmeister\u00adservice").replace("Hausverwaltung", "Haus\u00adverwaltung");
@@ -38,6 +47,10 @@ export const PHOTOS = {
 export type Service = {
   slug: "hausmeisterservice" | "reinigung" | "hausverwaltung";
   title: string;
+  seoTitle: string;
+  seoDescription: string;
+  schemaType: string;
+  faq: { q: string; a: string }[];
   kicker: string;
   claim: string;
   intro: string;
@@ -50,6 +63,16 @@ export const SERVICES: Service[] = [
   {
     slug: "hausmeisterservice",
     title: "Hausmeisterservice",
+    seoTitle: "Hausmeisterservice Saarlouis & Saarland",
+    seoDescription:
+      "Hausmeisterservice im Saarland: Kontrollgänge, Kleinreparaturen, Haustechnik, Winterdienst und Grünpflege mit festem Ansprechpartner. Kostenlose Objektbegehung.",
+    schemaType: "Hausmeisterservice",
+    faq: [
+      { q: "Was gehört zum Hausmeisterservice?", a: "Regelmäßige Kontrollgänge, Kleinreparaturen, Sichtkontrolle der Haustechnik, Winterdienst, Grünpflege und die Betreuung der Müllstandplätze. Fachfirmen für Wartung und Störungen koordinieren wir für Sie." },
+      { q: "Übernehmen Sie auch den Winterdienst?", a: "Ja. Wir räumen und streuen Gehwege und Zugänge nach festem Plan, damit Ihre Verkehrssicherungspflicht erfüllt ist." },
+      { q: "Wie werden die Einsätze dokumentiert?", a: "Jeder Einsatz wird digital festgehalten, auf Wunsch mit Foto. So sehen Sie jederzeit, was wann erledigt wurde." },
+      { q: "In welchen Orten sind Sie als Hausmeister tätig?", a: "Von Saarlouis aus betreuen wir Objekte im gesamten Saarland, unter anderem in Saarbrücken, Völklingen, Dillingen, Merzig und Lebach." },
+    ],
     kicker: "Technik & Objekt",
     claim: "Das Objekt läuft. Jeden Tag.",
     intro:
@@ -68,6 +91,16 @@ export const SERVICES: Service[] = [
   {
     slug: "reinigung",
     title: "Reinigung",
+    seoTitle: "Gebäudereinigung Saarlouis & Saarland",
+    seoDescription:
+      "Gebäudereinigung im Saarland: Unterhalts-, Treppenhaus-, Büro-, Praxis- und Glasreinigung sowie Grund- und Bauendreinigung. Feste Teams, feste Pläne.",
+    schemaType: "Gebäudereinigung",
+    faq: [
+      { q: "Welche Reinigungsleistungen bieten Sie an?", a: "Unterhaltsreinigung, Treppenhausreinigung, Büro- und Praxisreinigung, Glas- und Fensterreinigung, Grundreinigung sowie Bauend- und Sonderreinigung." },
+      { q: "In welchem Rhythmus wird gereinigt?", a: "Ganz nach Bedarf: täglich, wöchentlich, 14-tägig oder monatlich. Den Reinigungsplan legen wir nach der Objektbegehung gemeinsam fest." },
+      { q: "Reinigen Sie auch außerhalb der Geschäftszeiten?", a: "Ja. Büros, Kanzleien und Praxen reinigen wir diskret außerhalb Ihrer Öffnungszeiten." },
+      { q: "Arbeiten immer dieselben Reinigungskräfte im Objekt?", a: "Wir setzen auf feste Teams pro Objekt. Das sorgt für gleichbleibende Qualität und Vertrauen bei Bewohnern und Mitarbeitenden." },
+    ],
     kicker: "Jede Fläche, jeder Anspruch",
     claim: "Sauber ist unser Standard.",
     intro:
@@ -86,6 +119,16 @@ export const SERVICES: Service[] = [
   {
     slug: "hausverwaltung",
     title: "Hausverwaltung",
+    seoTitle: "Hausverwaltung Saarlouis & Saarland",
+    seoDescription:
+      "Hausverwaltung im Saarland: WEG-, Miet-, Sondereigentums- und Gewerbeverwaltung mit digitalen Abläufen, transparenten Abrechnungen und festem Ansprechpartner.",
+    schemaType: "Hausverwaltung",
+    faq: [
+      { q: "Welche Verwaltungsarten übernehmen Sie?", a: "WEG-Verwaltung, Mietverwaltung, Sondereigentumsverwaltung (SEV) und Gewerbeverwaltung, auch für gemischt genutzte Objekte." },
+      { q: "Was ist der Vorteil von Hausverwaltung und Hausmeister aus einer Hand?", a: "Meldungen gehen nicht verloren. Ein Schaden wird erfasst, beauftragt und erledigt, ohne dass Sie zwischen mehreren Firmen vermitteln müssen." },
+      { q: "Wie läuft der Verwalterwechsel ab?", a: "Wir übernehmen die Übergabe: Unterlagen, Konten, Schlüssel, Verträge und offene Vorgänge. Für Eigentümer und Mieter bleibt die Betreuung lückenlos." },
+      { q: "Erstellen Sie Nebenkosten- und Jahresabrechnungen?", a: "Ja. Nebenkostenabrechnungen in der Mietverwaltung sowie Wirtschaftsplan und Jahresabrechnung in der WEG-Verwaltung gehören zum Leistungsumfang." },
+    ],
     kicker: "Kaufmännisch & rechtlich",
     claim: "Verwalten heißt entlasten.",
     intro:

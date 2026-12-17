@@ -65,7 +65,7 @@ export default function SiteHeader() {
             </button>
             {[
               ["Unternehmen", "/unternehmen"],
-              ["Ablauf", "/#ablauf"],
+              ["Einsatzgebiet", "/einsatzgebiet"],
               ["Kontakt", "/kontakt"],
             ].map(([l, h]) => (
               <Link key={h} href={h} onMouseEnter={() => setMega(false)} className="group relative flex h-full items-center px-5">
@@ -163,6 +163,7 @@ export default function SiteHeader() {
                 ["Reinigung", "/leistungen/reinigung"],
                 ["Hausverwaltung", "/leistungen/hausverwaltung"],
                 ["Unternehmen", "/unternehmen"],
+                ["Einsatzgebiet", "/einsatzgebiet"],
                 ["Kontakt", "/kontakt"],
               ].map(([l, h], i) => (
                 <motion.div key={h} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + 0.05 * i, duration: 0.6, ease }}>
