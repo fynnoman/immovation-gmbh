@@ -7,7 +7,7 @@ export default function Datenschutz() {
   return (
     <LegalPage title="Datenschutz">
       <h2>Verantwortlicher</h2>
-      <p>{SITE.name}, {SITE.city}. E-Mail: {SITE.email}</p>
+      <p>{SITE.name}, {SITE.city}. Telefon: {SITE.phone}, E-Mail: {SITE.email}</p>
       <h2>Kontaktaufnahme</h2>
       <p>Wenn Sie uns per E-Mail oder über das Kontaktformular kontaktieren, öffnet sich Ihr E-Mail-Programm. Die Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
       <h2>Hosting</h2>

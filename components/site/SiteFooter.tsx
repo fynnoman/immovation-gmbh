@@ -33,6 +33,7 @@ export default function SiteFooter() {
           <div>
             <div className="mb-4 text-[13px] text-[var(--b-300)]">Kontakt</div>
             <ul className="space-y-3 text-[15px]">
+              <li><a className="muted hover:text-white" href={SITE.phoneHref}>{SITE.phone}</a></li>
               <li><a className="muted hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
               <li className="muted">{SITE.city} · {SITE.region}</li>
             </ul>

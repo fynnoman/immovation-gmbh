@@ -11,7 +11,7 @@ export default function Impressum() {
       <h2>Vertreten durch</h2>
       <p><span className="ph">[Geschäftsführung]</span></p>
       <h2>Kontakt</h2>
-      <p>E-Mail: {SITE.email}</p>
+      <p>Telefon: {SITE.phone}<br />E-Mail: {SITE.email}</p>
       <h2>Registereintrag</h2>
       <p><span className="ph">[Registergericht und Registernummer nach Eintragung]</span></p>
       <h2>Umsatzsteuer-ID</h2>

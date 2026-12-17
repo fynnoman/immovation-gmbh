@@ -2,6 +2,8 @@ export const SITE = {
   name: "Immovation GmbH",
   short: "Immovation",
   email: "info@immovation.app",
+  phone: "+49 151 68488999",
+  phoneHref: "tel:+4915168488999",
   city: "Saarlouis",
   region: "Saarland",
 };

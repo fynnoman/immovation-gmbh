@@ -21,7 +21,10 @@ export default function CtaContact() {
                   </li>
                 ))}
               </ul>
-              <a href={`mailto:${SITE.email}`} className="mt-10 inline-block text-[18px] font-medium text-[var(--b-200)] underline decoration-[var(--b-600)] underline-offset-[6px]">{SITE.email}</a>
+              <div className="mt-10 flex flex-col gap-2 text-[18px] font-medium text-[var(--b-200)]">
+                <a href={SITE.phoneHref} className="w-fit underline decoration-[var(--b-600)] underline-offset-[6px]">{SITE.phone}</a>
+                <a href={`mailto:${SITE.email}`} className="w-fit underline decoration-[var(--b-600)] underline-offset-[6px]">{SITE.email}</a>
+              </div>
             </Reveal>
             <Reveal delay={0.1}>
               <div className="glass rounded-[32px] p-6 md:p-8">

@@ -19,6 +19,10 @@ export default function Kontakt() {
               Erzählen Sie uns von Ihrem Objekt. Wir melden uns persönlich und vereinbaren eine kostenlose Begehung vor Ort.
             </p>
             <div className="mt-10 grid max-w-[460px] gap-3">
+              <a href={SITE.phoneHref} className="card-d flex items-center justify-between !rounded-[22px] p-5 transition-colors hover:border-[rgba(221,177,133,0.35)]">
+                <span><span className="block text-[12.5px] text-white/50">Telefon</span><span className="text-[17px] font-medium">{SITE.phone}</span></span>
+                <span className="text-[var(--b-300)]">→</span>
+              </a>
               <a href={`mailto:${SITE.email}`} className="card-d flex items-center justify-between !rounded-[22px] p-5 transition-colors hover:border-[rgba(221,177,133,0.35)]">
                 <span><span className="block text-[12.5px] text-white/50">E-Mail</span><span className="text-[17px] font-medium">{SITE.email}</span></span>
                 <span className="text-[var(--b-300)]">→</span>
